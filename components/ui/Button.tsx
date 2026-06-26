@@ -1,30 +1,35 @@
 import { ButtonHTMLAttributes } from "react";
-import clsx from "clsx";
+import { cva, type VariantProps } from "class-variance-authority";
+import { cn } from "@/lib/utils";
 
-type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
-  variant?: "primary" | "secondary";
-};
+const buttonVariants = cva(
+  "rounded-full px-7 py-3 transition-all duration-300 font-medium",
+  {
+    variants: {
+      variant: {
+        primary: "bg-white text-black hover:scale-105",
+        secondary:
+          "border border-white/20 hover:bg-white hover:text-black",
+      },
+    },
+    defaultVariants: {
+      variant: "primary",
+    },
+  }
+);
+
+type Props = ButtonHTMLAttributes<HTMLButtonElement> &
+  VariantProps<typeof buttonVariants>;
 
 export default function Button({
-  children,
   className,
-  variant = "primary",
+  variant,
   ...props
-}: ButtonProps) {
+}: Props) {
   return (
     <button
-      className={clsx(
-        "rounded-full px-7 py-3 font-medium transition-all duration-300",
-
-        variant === "primary"
-          ? "bg-white text-black hover:scale-105"
-          : "border border-white/20 hover:bg-white hover:text-black",
-
-        className
-      )}
+      className={cn(buttonVariants({ variant }), className)}
       {...props}
-    >
-      {children}
-    </button>
+    />
   );
 }

@@ -1,9 +1,11 @@
-import Navbar from "@/components/navbar/Navbar";
-import Hero from "@/components/hero/Hero";
+import Background from "@/components/effects/Background";
+import Navbar from "@/components/layout/Navbar";
+import Hero from "@/components/sections/Hero";
 
 export default function Home() {
   return (
     <>
+      <Background />
       <Navbar />
       <Hero />
     </>
